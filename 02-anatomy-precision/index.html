@@ -1,0 +1,195 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>GLASSWORK — Анатомия точности</title>
+<meta name="description" content="Интерактивная анатомия фасадного узла Schüco. Немецкая инженерия в 3D.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@200;300;400;500;600&family=JetBrains+Mono:wght@300;400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<script type="importmap">
+{ "imports": {
+  "three": "../shared/vendor/three.module.js",
+  "three/addons/": "../shared/vendor/addons/"
+} }
+</script>
+</head>
+<body>
+
+<div id="loader"><div class="l-mark">GLASSWORK</div><div class="l-sub">концепция II — анатомия точности</div><div class="l-bar"><i></i></div></div>
+
+<canvas id="scene"></canvas>
+<div id="wfade"></div>
+<div class="frame"></div>
+<div id="readout">α +00.0° · β +00.0° · explode 0.00</div>
+
+<header>
+  <a class="logo" href="../index.html" title="К выбору концепций">GLASSWORK<sup>°</sup></a>
+  <nav>
+    <a href="#explode">Разбор</a>
+    <a href="#thermo">Терморазрыв</a>
+    <a href="#statics">Испытание</a>
+    <a href="#scale">Масштаб</a>
+    <a href="#bench-ch">Инженерный стол</a>
+    <a href="#contact">Расчёт</a>
+  </nav>
+  <div class="badge">DIN · EN 13830</div>
+</header>
+
+<main>
+
+  <!-- 0 · HERO -->
+  <section class="chapter" id="hero" data-ch="0" style="height:220vh">
+    <div class="sticky">
+      <div class="copy left">
+        <p class="kicker">Фасадные системы Schüco · узел в разрезе М 10:1</p>
+        <h1>Красота — это<br>допуск в&nbsp;0,1&nbsp;мм.</h1>
+        <p class="lead">Перед вами — стойка фасада. Ведите курсором, чтобы рассмотреть. Наведите на&nbsp;деталь — узел раскроется. Двойной клик — рабочий чертёж.</p>
+      </div>
+      <div class="hint">двойной клик → чертёж</div>
+    </div>
+  </section>
+
+  <!-- 1 · EXPLODE -->
+  <section class="chapter" id="explode" data-ch="1" style="height:280vh">
+    <div class="sticky">
+      <div class="copy left">
+        <p class="kicker">Разбор узла</p>
+        <h2>Семь деталей.<br>Ноль компромиссов.</h2>
+        <p class="lead">Каждая деталь фрезерована, каждый уплотнитель непрерывен. Скролл разбирает узел по&nbsp;осям — так его видит инженер Glasswork.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 2 · THERMO -->
+  <section class="chapter" id="thermo" data-ch="2" style="height:280vh">
+    <div class="sticky">
+      <div class="copy right">
+        <p class="kicker">Термограмма</p>
+        <h2>Мост, по которому<br>холод не&nbsp;пройдёт.</h2>
+        <p class="lead">Полиамидный изолятор разрывает тепловой поток между улицей и&nbsp;интерьером. Синему — снаружи. Оранжевому — внутри.</p>
+        <div class="specrow">
+          <div><b>−20°</b><span>снаружи</span></div>
+          <div><b>+24°</b><span>внутри</span></div>
+          <div><b>0.8</b><span>Uf, Вт/м²K</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3 · STATICS -->
+  <section class="chapter" id="statics" data-ch="3" style="height:260vh">
+    <div class="sticky">
+      <div class="copy left">
+        <p class="kicker">Испытание</p>
+        <h2>Ветер — 1,2 кПа.<br>Ответ — L/300.</h2>
+        <p class="lead">Расчётная ветровая нагрузка Еревана и&nbsp;Дубая. Потяните ползунок — узел покажет прогиб.</p>
+        <div class="windrow">
+          <span class="mono">ветер</span>
+          <input id="wind" type="range" min="0" max="100" value="55">
+          <span class="mono" id="wind-val">0.66 кПа · прогиб 4,6 мм</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 4 · SCALE -->
+  <section class="chapter" id="scale" data-ch="4" style="height:320vh">
+    <div class="sticky">
+      <div class="copy right">
+        <p class="kicker">Масштаб</p>
+        <h2>Из миллиметра —<br>в тридцать метров.</h2>
+        <p class="lead">Тот же узел, повторённый 1&nbsp;314 раз, становится фасадом башни. Точность не&nbsp;масштабируется — она просто везде.</p>
+        <div class="specrow">
+          <div><b data-count="27">0</b><span>этажей</span></div>
+          <div><b data-count="1314">0</b><span>узлов</span></div>
+          <div><b>50 мм</b><span>видимая линия</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 5 · FACTORY -->
+  <section class="chapter" id="factory" data-ch="5" style="height:260vh">
+    <div class="sticky">
+      <div class="copy left">
+        <p class="kicker">Производство · Ереван</p>
+        <h2>Jumbo 3210 × 6000.<br>Единственные в&nbsp;регионе.</h2>
+        <p class="lead">Собственная печь закаливания Jumbo-формата, линия триплекса, керамическая печать и&nbsp;ЧПУ-обработка. Стекло не&nbsp;ждёт границ — оно уже здесь.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 6 · BENCH -->
+  <section class="chapter" id="bench-ch" data-ch="6" style="height:340vh">
+    <div class="sticky">
+      <div class="copy left narrow">
+        <p class="kicker">Инженерный стол</p>
+        <h2>Разберите сами.</h2>
+        <p class="lead">Режимы рентгена, формула стеклопакета, разбор по&nbsp;осям. Спецификация — в&nbsp;один клик.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <section class="solid" id="contact">
+    <div class="contact-inner">
+      <p class="kicker">Расчёт</p>
+      <h2>Запросить расчёт узла.</h2>
+      <p class="lead">Пришлите фасад в&nbsp;любом виде — от&nbsp;эскиза до&nbsp;Revit. Вернём статику, теплотехнику и&nbsp;смету.</p>
+      <form id="lead">
+        <div class="fr"><input type="text" placeholder="Имя" required><input type="text" placeholder="Компания / бюро"></div>
+        <input type="text" placeholder="E-mail или телефон" required>
+        <textarea rows="3" placeholder="Объект, город, площадь остекления"></textarea>
+        <button type="submit">Отправить → получить расчёт</button>
+      </form>
+      <footer>
+        <div>GLASSWORK · Ереван · Тбилиси · Дубай</div>
+        <div class="mono">Schüco · Saint-Gobain · Guardian · AGC · Pilkington</div>
+      </footer>
+    </div>
+  </section>
+
+</main>
+
+<!-- ENGINEER BENCH UI -->
+<aside id="bench">
+  <div class="cg">
+    <label>Режим</label>
+    <div class="row" data-group="mode">
+      <button data-v="real" class="on">Реализм</button>
+      <button data-v="blueprint">Чертёж</button>
+      <button data-v="thermo">Термо</button>
+      <button data-v="statics">Статика</button>
+    </div>
+  </div>
+  <div class="cg">
+    <label>Разбор по осям</label>
+    <input id="explode-ctl" type="range" min="0" max="100" value="0">
+  </div>
+  <div class="cg">
+    <label>Формула стеклопакета</label>
+    <div class="row" data-group="unit">
+      <button data-v="double">4-16Ar-4</button>
+      <button data-v="triple" class="on">4-16Ar-4-16Ar-4</button>
+      <button data-v="acoustic">6-16Ar-4-12Ar-4</button>
+    </div>
+    <div class="metrics mono"><span id="m-ug">Ug 0.5</span><span id="m-rw">Rw 42 дБ</span><span id="m-g">g 50%</span></div>
+  </div>
+  <div class="cg">
+    <label>Документы</label>
+    <div class="row">
+      <button id="dl-spec">Спецификация .txt</button>
+      <button id="dl-dwg">Узлы DWG</button>
+    </div>
+  </div>
+</aside>
+
+<div id="tags"></div>
+<div id="toast"></div>
+
+<script type="module" src="main.js?v=2"></script>
+</body>
+</html>
