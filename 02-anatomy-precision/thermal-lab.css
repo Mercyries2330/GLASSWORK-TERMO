@@ -1,0 +1,138 @@
+/* GLASSWORK · Термолаборатория — интерактивные термоузлы */
+
+#lab{position:fixed;inset:0;z-index:40;background:var(--bg);display:grid;
+  grid-template-rows:64px 1fr 84px;grid-template-columns:216px 1fr 312px;
+  grid-template-areas:"top top top" "nodes stage panel" "metrics metrics metrics";
+  opacity:0;visibility:hidden;transition:opacity .5s ease,visibility .5s}
+body.lab-open #lab{opacity:1;visibility:visible}
+body.lab-open{overflow:hidden}
+body.lab-open .frame,body.lab-open #readout{display:none}
+
+/* ── верхняя панель ── */
+.lab-top{grid-area:top;display:flex;align-items:center;gap:26px;padding:0 26px;
+  border-bottom:1px solid var(--line);background:rgba(244,244,242,.9)}
+.lab-title{font-weight:300;letter-spacing:.34em;font-size:14px;white-space:nowrap}
+.lab-title b{color:var(--accent);font-weight:300}
+.lab-title span{display:block;font:9.5px var(--mono);letter-spacing:.22em;color:var(--dim);
+  text-transform:uppercase;margin-top:3px}
+.lab-cities{display:flex;gap:6px;margin-left:auto}
+.lab-cities button{display:flex;flex-direction:column;align-items:flex-start;gap:2px;
+  background:transparent;border:1px solid var(--line);color:var(--dim);cursor:pointer;
+  font:11px var(--mono);padding:7px 12px;transition:.25s;letter-spacing:.03em}
+.lab-cities button i{font-style:normal;font-size:9.5px;color:var(--accent);letter-spacing:.06em}
+.lab-cities button:hover{color:var(--ink);border-color:var(--ink)}
+.lab-cities button.on{background:var(--ink);color:#fff;border-color:var(--ink)}
+.lab-cities button.on i{color:#ffb27a}
+#lab-close{background:transparent;border:1px solid var(--line);width:38px;height:38px;
+  font-size:15px;color:var(--dim);cursor:pointer;transition:.25s}
+#lab-close:hover{color:#fff;background:var(--accent);border-color:var(--accent)}
+
+/* ── левая рейка: узлы ── */
+.lab-nodes{grid-area:nodes;border-right:1px solid var(--line);padding:20px 0;overflow-y:auto;
+  display:flex;flex-direction:column;gap:2px;background:rgba(244,244,242,.65)}
+.lab-nodes .ln-cap{font:9.5px var(--mono);letter-spacing:.3em;text-transform:uppercase;
+  color:var(--dim);padding:0 22px 12px}
+.lab-nodes button.node{background:transparent;border:none;border-left:2px solid transparent;
+  text-align:left;padding:11px 22px;cursor:pointer;color:var(--dim);
+  font:300 13.5px var(--font);letter-spacing:.02em;transition:.25s}
+.lab-nodes button.node small{display:block;font:9.5px var(--mono);letter-spacing:.14em;
+  color:var(--dim);opacity:.7;margin-top:2px;text-transform:uppercase}
+.lab-nodes button.node:hover{color:var(--ink)}
+.lab-nodes button.node.on{color:var(--ink);border-left-color:var(--accent);background:rgba(232,78,16,.05)}
+.lab-zones{display:flex;flex-wrap:wrap;gap:6px;padding:10px 22px 6px}
+.lab-zones button{background:transparent;border:1px solid var(--line);color:var(--dim);
+  font:10px var(--mono);padding:5px 10px;cursor:pointer;transition:.2s;letter-spacing:.04em}
+.lab-zones button.on{background:var(--accent);border-color:var(--accent);color:#fff}
+.lab-note{margin-top:auto;padding:16px 22px;font:10px var(--mono);line-height:1.7;
+  color:var(--dim);border-top:1px dashed var(--line)}
+
+/* ── сцена ── */
+.lab-stage{grid-area:stage;position:relative;overflow:hidden;
+  background:
+    radial-gradient(120% 90% at 0% 50%,rgba(31,79,168,.10),transparent 42%),
+    radial-gradient(120% 90% at 100% 50%,rgba(232,98,46,.10),transparent 42%),
+    var(--bg)}
+#lab-canvas{position:absolute;inset:0;width:100%;height:100%;display:block;cursor:crosshair}
+.lab-edge{position:absolute;top:50%;transform:translateY(-50%);pointer-events:none;text-align:center}
+.lab-edge.out{left:18px}
+.lab-edge.in{right:18px}
+.lab-edge b{display:block;font:300 30px var(--font);letter-spacing:-.01em;font-variant-numeric:tabular-nums}
+.lab-edge.out b{color:#1f4fa8}
+.lab-edge.in b{color:var(--accent)}
+.lab-edge span{font:9.5px var(--mono);letter-spacing:.3em;text-transform:uppercase;color:var(--dim)}
+.lab-legend{position:absolute;left:50%;bottom:14px;transform:translateX(-50%);
+  display:flex;align-items:center;gap:10px;pointer-events:none}
+.lab-legend i{display:block;width:220px;height:6px;border:1px solid rgba(23,26,29,.25);
+  background:linear-gradient(90deg,#0b2a66,#2d6fd6,#7fd4f0,#f7efdc,#f6b23e,#d8351f)}
+.lab-legend span{font:9.5px var(--mono);color:var(--dim);letter-spacing:.06em}
+.lab-layers{position:absolute;top:14px;right:16px;display:flex;gap:6px}
+.lab-layers button{background:rgba(244,244,242,.85);border:1px solid var(--line);color:var(--dim);
+  font:9.5px var(--mono);letter-spacing:.1em;text-transform:uppercase;padding:6px 10px;
+  cursor:pointer;transition:.2s;backdrop-filter:blur(6px)}
+.lab-layers button.on{color:var(--ink);border-color:var(--accent)}
+.lab-layers button.on::before{content:"● ";color:var(--accent);font-size:8px}
+#lab-tip{position:absolute;pointer-events:none;background:var(--ink);color:#fff;
+  font:10.5px var(--mono);letter-spacing:.04em;padding:6px 10px;opacity:0;transform:translate(-50%,-160%);
+  transition:opacity .2s;white-space:nowrap;z-index:5}
+#lab-bridge{position:absolute;pointer-events:none;transform:translate(-50%,-140%);opacity:0;
+  transition:opacity .4s;background:rgba(16,42,84,.92);color:#cfe4ff;border-left:2px solid #4d9fe8;
+  font:10px var(--mono);letter-spacing:.08em;padding:6px 10px;white-space:nowrap;z-index:4}
+#lab-bridge.on{opacity:1}
+
+/* ── правая панель: конструктор ── */
+.lab-panel{grid-area:panel;border-left:1px solid var(--line);padding:20px 24px;overflow-y:auto;
+  display:flex;flex-direction:column;gap:20px;background:rgba(244,244,242,.65)}
+.lab-panel .cg label{display:block;font:9.5px var(--mono);letter-spacing:.28em;
+  text-transform:uppercase;color:var(--dim);margin-bottom:9px}
+.lab-panel .row{display:flex;gap:6px;flex-wrap:wrap}
+.lab-panel .row button{flex:1 0 auto;background:transparent;border:1px solid var(--line);
+  color:var(--dim);font:10.5px var(--mono);padding:8px 9px;cursor:pointer;transition:.22s;letter-spacing:.02em}
+.lab-panel .row button:hover:not(:disabled){color:var(--ink);border-color:var(--ink)}
+.lab-panel .row button.on{color:#fff;background:var(--ink);border-color:var(--ink)}
+.lab-panel .row button:disabled{opacity:.32;cursor:not-allowed}
+.lab-panel .row.brands button.on{background:var(--accent);border-color:var(--accent)}
+.lab-panel .series-hint{font:9.5px var(--mono);color:#b0530f;margin-top:7px;letter-spacing:.04em;line-height:1.6}
+.lab-panel input[type=range]{-webkit-appearance:none;appearance:none;width:100%;height:1px;
+  background:var(--ink);outline:none;margin:10px 0 4px}
+.lab-panel input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:15px;height:15px;
+  border-radius:50%;background:var(--bg);border:1.5px solid var(--accent);cursor:grab}
+.lab-panel input[type=range]::-moz-range-thumb{width:15px;height:15px;border-radius:50%;
+  background:var(--bg);border:1.5px solid var(--accent);cursor:grab}
+.lab-panel .range-val{font:10.5px var(--mono);color:var(--accent);letter-spacing:.05em}
+.lab-panel .cg.hidden{display:none}
+
+/* ── метрики ── */
+.lab-metrics{grid-area:metrics;border-top:1px solid var(--line);display:flex;align-items:stretch;
+  background:rgba(244,244,242,.92)}
+.lm-tile{flex:1;display:flex;flex-direction:column;justify-content:center;padding:0 26px;
+  border-right:1px solid var(--line)}
+.lm-tile b{font:300 26px/1.1 var(--font);font-variant-numeric:tabular-nums;letter-spacing:-.01em}
+.lm-tile span{font:9px var(--mono);letter-spacing:.2em;text-transform:uppercase;color:var(--dim);margin-top:3px}
+.lm-tile.warn b{color:#c07708}
+.lm-tile.bad b{color:#1f4fa8}
+#lab-status{flex:1.6;display:flex;align-items:center;gap:16px;padding:0 26px}
+#lab-status .badge-st{font:600 11px var(--mono);letter-spacing:.22em;padding:9px 16px;white-space:nowrap}
+#lab-status.ok .badge-st{background:#e8f3e4;color:#2c7a2c;border:1px solid #9cc79c}
+#lab-status.cond .badge-st{background:#faf0d8;color:#a06508;border:1px solid #d8b96a}
+#lab-status.ice .badge-st{background:#e3edfa;color:#1f4fa8;border:1px solid #8fb2e0}
+#lab-status p{font:11px var(--mono);color:var(--dim);line-height:1.65;letter-spacing:.02em;margin:0}
+
+/* ── адаптив ── */
+@media (max-width:1180px){
+  #lab{grid-template-columns:190px 1fr 270px}
+}
+@media (max-width:960px){
+  #lab{grid-template-rows:56px 44px 1fr auto auto;grid-template-columns:1fr;
+    grid-template-areas:"top" "nodes" "stage" "panel" "metrics";overflow-y:auto}
+  .lab-nodes{flex-direction:row;overflow-x:auto;border-right:none;border-bottom:1px solid var(--line);
+    padding:0 10px;align-items:center}
+  .lab-nodes .ln-cap,.lab-note{display:none}
+  .lab-nodes button.node{border-left:none;border-bottom:2px solid transparent;padding:8px 12px;white-space:nowrap}
+  .lab-nodes button.node.on{border-bottom-color:var(--accent)}
+  .lab-nodes button.node small{display:none}
+  .lab-stage{min-height:52vh}
+  .lab-panel{border-left:none;border-top:1px solid var(--line)}
+  .lab-metrics{flex-wrap:wrap}
+  .lm-tile{flex:1 0 40%;padding:10px 16px}
+  .lab-edge b{font-size:20px}
+}

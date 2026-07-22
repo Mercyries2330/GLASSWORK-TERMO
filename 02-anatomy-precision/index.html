@@ -9,6 +9,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@200;300;400;500;600&family=JetBrains+Mono:wght@300;400;500&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="thermal-lab.css">
 <script type="importmap">
 { "imports": {
   "three": "../shared/vendor/three.module.js",
@@ -33,6 +34,7 @@
     <a href="#statics">Испытание</a>
     <a href="#scale">Масштаб</a>
     <a href="#bench-ch">Инженерный стол</a>
+    <a href="#lab" data-open-lab style="color:var(--accent)">Термолаборатория</a>
     <a href="#contact">Расчёт</a>
   </nav>
   <div class="badge">DIN · EN 13830</div>
@@ -185,11 +187,39 @@
       <button id="dl-dwg">Узлы DWG</button>
     </div>
   </div>
+  <div class="cg">
+    <label>Термоузлы</label>
+    <div class="row">
+      <button data-open-lab style="color:#fff;background:var(--accent);border-color:var(--accent)">Открыть термолабораторию →</button>
+    </div>
+  </div>
 </aside>
+
+<!-- ТЕРМОЛАБОРАТОРИЯ -->
+<section id="lab" aria-hidden="true">
+  <header class="lab-top">
+    <div class="lab-title">ТЕРМО<b>ЛАБОРАТОРИЯ</b><span>узлы · изотермы · конденсат · наледь</span></div>
+    <div class="lab-cities" id="lab-cities"></div>
+    <button id="lab-close" title="Закрыть (Esc)">✕</button>
+  </header>
+  <nav class="lab-nodes" id="lab-nodes"></nav>
+  <div class="lab-stage">
+    <canvas id="lab-canvas"></canvas>
+    <div class="lab-edge out"><b id="lab-te">−15°</b><span>улица</span></div>
+    <div class="lab-edge in"><b>+22°</b><span>интерьер</span></div>
+    <div class="lab-layers" id="lab-layers-host"></div>
+    <div class="lab-legend"><i></i><span>−30°</span><span>0°</span><span>+22°</span></div>
+    <div id="lab-tip"></div>
+    <div id="lab-bridge"></div>
+  </div>
+  <aside class="lab-panel" id="lab-panel"></aside>
+  <footer class="lab-metrics" id="lab-metrics"></footer>
+</section>
 
 <div id="tags"></div>
 <div id="toast"></div>
 
-<script type="module" src="main.js?v=2"></script>
+<script type="module" src="main.js?v=3"></script>
+<script type="module" src="thermal-lab.js?v=1"></script>
 </body>
 </html>

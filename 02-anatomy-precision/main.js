@@ -293,6 +293,7 @@ addEventListener('pointermove', (e) => {
 const raycaster = new THREE.Raycaster();
 let hoverPart = null;
 addEventListener('dblclick', () => {
+  if (document.body.classList.contains('lab-open')) return;
   if (uiState.ch !== 0 && uiState.ch !== 6) return;
   userMode = mode === 'blueprint' ? 'real' : 'blueprint';
   applyMode(userMode);
@@ -552,7 +553,7 @@ function frame(dt) {
     `β ${(deg(node.rotation.y) >= 0 ? '+' : '') + deg(node.rotation.y).toFixed(1)}° · ` +
     `explode ${parts[0].cur.toFixed(2)}`;
 
-  renderer.render(scene, camera);
+  if (!document.body.classList.contains('lab-open')) renderer.render(scene, camera);
 }
 function tick() { frame(Math.min(clock.getDelta(), 0.05)); requestAnimationFrame(tick); }
 /* отладочный API: мгновенный прыжок к главе + ручной прогон кадров */
